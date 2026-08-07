@@ -8,3 +8,4 @@ data/midi_raw/
 data/dataset.npz
 data/gru_best.pt
 data/generated.mid
+data/my_clip.mid
