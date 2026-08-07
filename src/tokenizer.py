@@ -69,13 +69,20 @@ class MidiTokenizer:
 
         return np.array(tokens, dtype=np.int32)
 
-    def tokens_to_pretty_midi(self, tokens: np.ndarray, program: int = 0) -> pretty_midi.PrettyMIDI:
+    def tokens_to_pretty_midi(
+        self,
+        tokens: np.ndarray,
+        program: int = 0,
+        initial_tempo: float = 120.0
+    ) -> pretty_midi.PrettyMIDI:
         """
         Convert a token sequence back into a PrettyMIDI object.
 
         program=0 means Acoustic Grand Piano.
+        initial_tempo is written into the file so a DAW maps the notes onto
+        the right bars. Set it to your project's BPM.
         """
-        pm = pretty_midi.PrettyMIDI()
+        pm = pretty_midi.PrettyMIDI(initial_tempo=initial_tempo)
         instrument = pretty_midi.Instrument(program=program)
 
         current_time = 0.0

@@ -3,4 +3,4 @@ python-rtmidi
 numpy
 pretty_midi
 tqdm
-torch
+torch 
